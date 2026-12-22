@@ -903,24 +903,8 @@
           videoFrame.style.margin = portrait ? "0 auto" : "";
           var box = videoFrame.closest(".video-box");
           if (box) box.style.width = portrait ? "min(440px,100%)" : "";
-          var oldBtn = box ? box.querySelector(".play-toggle") : null;
-          if (oldBtn) oldBtn.remove();
-          if (v.drive) {
-            videoFrame.innerHTML = '<video playsinline preload="metadata" src="https://drive.google.com/uc?export=download&id=' + encodeURIComponent(v.drive) + '"></video>';
-            var vid = videoFrame.querySelector("video");
-            var btn = document.createElement("button");
-            btn.type = "button"; btn.className = "play-toggle"; btn.textContent = "▶ تشغيل";
-            function sync() { btn.textContent = vid.paused ? "▶ تشغيل" : "⏸ إيقاف"; }
-            function toggle() { if (vid.paused) { vid.play(); } else { vid.pause(); } }
-            btn.addEventListener("click", toggle);
-            vid.addEventListener("click", toggle);
-            vid.addEventListener("play", sync); vid.addEventListener("pause", sync);
-            if (box) box.appendChild(btn);
-            vid.play().catch(function () { sync(); });
-          } else {
-            var src = "https://player.vimeo.com/video/" + encodeURIComponent(v.id) + "?" + (v.hash ? "h=" + encodeURIComponent(v.hash) + "&" : "") + "autoplay=1&title=0&byline=0&portrait=0&playsinline=1";
-            videoFrame.innerHTML = '<iframe src="' + src + '" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="' + esc(p.title + (v.name ? " — " + v.name : "")) + '"></iframe>';
-          }
+          var src = v.drive ? "https://drive.google.com/file/d/" + encodeURIComponent(v.drive) + "/preview" : "https://player.vimeo.com/video/" + encodeURIComponent(v.id) + "?" + (v.hash ? "h=" + encodeURIComponent(v.hash) + "&" : "") + "autoplay=1&title=0&byline=0&portrait=0&playsinline=1";
+          videoFrame.innerHTML = '<iframe src="' + src + '" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="' + esc(p.title + (v.name ? " — " + v.name : "")) + '"></iframe>';
         }
         function openVideo(p) {
           lastFocus = document.activeElement;
