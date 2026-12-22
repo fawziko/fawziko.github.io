@@ -321,8 +321,8 @@
         overflow:hidden;max-height:calc(100dvh - 24px);display:flex;flex-direction:column;
       }
       .video-box .video-frame{flex:none}
-      .video-box .video-info{overflow-y:auto}
-      .clip-tabs{overflow-x:auto;flex-wrap:nowrap !important;scrollbar-width:none}
+      .video-box .video-info{overflow-y:auto;min-width:0;max-width:100%;box-sizing:border-box}
+      .clip-tabs{overflow-x:auto;flex-wrap:nowrap !important;scrollbar-width:none;max-width:100%;min-width:0;box-sizing:border-box}
       .clip-tabs::-webkit-scrollbar{display:none}
       .clip-tabs button{flex:none;white-space:nowrap}
       .video-frame{position:relative;aspect-ratio:16/9;background:#000}
