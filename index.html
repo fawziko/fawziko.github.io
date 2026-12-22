@@ -318,8 +318,13 @@
       .video-modal[hidden]{display:none}
       .video-box{
         width:min(880px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;
-        overflow:hidden;
+        overflow:hidden;max-height:calc(100dvh - 24px);display:flex;flex-direction:column;
       }
+      .video-box .video-frame{flex:none}
+      .video-box .video-info{overflow-y:auto}
+      .clip-tabs{overflow-x:auto;flex-wrap:nowrap !important;scrollbar-width:none}
+      .clip-tabs::-webkit-scrollbar{display:none}
+      .clip-tabs button{flex:none;white-space:nowrap}
       .video-frame{position:relative;aspect-ratio:16/9;background:#000}
       .video-frame iframe,.video-frame img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
       .video-info{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px 18px}
@@ -891,7 +896,8 @@
         function playClip(p, v) {
           var portrait = v.ar === "9/16";
           videoFrame.style.aspectRatio = v.ar || "16/9";
-          videoFrame.style.maxHeight = portrait ? "78vh" : "";
+          videoFrame.style.maxHeight = portrait ? "calc(100dvh - 260px)" : "";
+          videoFrame.style.width = portrait ? "min(100%, calc((100dvh - 260px) * 9 / 16))" : "";
           videoFrame.style.margin = portrait ? "0 auto" : "";
           var box = videoFrame.closest(".video-box");
           if (box) box.style.width = portrait ? "min(440px,100%)" : "";
@@ -908,7 +914,7 @@
             if (clips.length > 1) {
               var tabs = document.createElement("div");
               tabs.className = "clip-tabs";
-              tabs.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 0";
+              tabs.style.cssText = "display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:12px 18px;flex:none";
               clips.forEach(function (v, i) {
                 var b = document.createElement("button");
                 b.type = "button"; b.textContent = v.name || ("Film " + (i + 1));
@@ -933,7 +939,7 @@
         function closeVideo() {
           modal.hidden = true;
           videoFrame.innerHTML = "";
-          videoFrame.style.aspectRatio = ""; videoFrame.style.maxHeight = ""; videoFrame.style.margin = "";
+          videoFrame.style.aspectRatio = ""; videoFrame.style.maxHeight = ""; videoFrame.style.width = ""; videoFrame.style.margin = "";
           var box = videoFrame.closest(".video-box"); if (box) box.style.width = "";
           if (modal._clipTabs) { modal._clipTabs.remove(); modal._clipTabs = null; }
           if (lastFocus && lastFocus.focus) lastFocus.focus();
